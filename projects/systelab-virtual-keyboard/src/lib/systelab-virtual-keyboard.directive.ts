@@ -127,6 +127,8 @@ export class SystelabVirtualKeyboardDirective implements OnInit, AfterViewInit, 
 
     @Output() vkOnClose = new EventEmitter<void>();
 
+    @Output() vkOnOpen = new EventEmitter<void>();
+
     private closedSubscription?: Subscription;
 
     constructor(
@@ -204,6 +206,7 @@ export class SystelabVirtualKeyboardDirective implements OnInit, AfterViewInit, 
         this.panelRef.instance.closePanel.subscribe(() => this.closePanel());
 
         this.panelRef.instance.keyPressed.subscribe((key: string) => this.vkOnKeyPress.emit(key));
+        this.vkOnOpen.emit();
     }
 
     private getLayout(activeInputElement: HTMLInputElement | HTMLTextAreaElement): SystelabVirtualKeyboard.Layouts {
