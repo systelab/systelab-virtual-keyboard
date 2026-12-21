@@ -42,6 +42,14 @@ export class ShowcasePage extends BasePage {
         return new InputField(this.byId('fixed-bottom-positioning-field'));
     }
 
+    public getOpenCloseEventsField(): InputField {
+        return new InputField(this.byId('open-close-events-field'));
+    }
+
+    public async getOpenCloseEventsStatus(): Promise<string> {
+        return this.byId('open-close-events-status').getText();
+    }
+
     public async tapOnBackground(): Promise<void> {
         await browser.execute('document.elementFromPoint(1, 1).click();');
         try {

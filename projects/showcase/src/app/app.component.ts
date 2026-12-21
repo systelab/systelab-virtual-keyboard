@@ -14,6 +14,10 @@ export class AppComponent implements OnInit {
 
     public vkEnabled: boolean = false;
 
+    public openCount: number = 0;
+
+    public closeCount: number = 0;
+
     public vkConfigNumericLayout: SystelabVirtualKeyboard.Config = {
         layout: SystelabVirtualKeyboard.Layouts.Numeric,
     }
