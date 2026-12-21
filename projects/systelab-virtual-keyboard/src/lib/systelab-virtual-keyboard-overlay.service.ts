@@ -10,6 +10,7 @@
 import { Overlay, OverlayRef, OverlaySizeConfig, PositionStrategy } from '@angular/cdk/overlay';
 import { ComponentRef, Injectable } from '@angular/core';
 import { ComponentPortal } from '@angular/cdk/portal';
+import { Observable, Subject } from 'rxjs';
 import { SystelabVirtualKeyboardComponent } from './systelab-virtual-keyboard.component';
 import { SystelabVirtualKeyboard } from './systelab-virtual-keyboard.public';
 
@@ -35,6 +36,10 @@ export class SystelabVirtualKeyboardOverlayService {
 
     private readonly boundHandleClick = this.handleClick.bind(this);
     private readonly boundHandleTouchEnd = this.handleTouchEnd.bind(this);
+
+    private readonly closedSubject = new Subject<HTMLInputElement>();
+
+    public readonly closed$: Observable<HTMLInputElement> = this.closedSubject.asObservable();
 
     constructor(private readonly overlay: Overlay) {}
 
@@ -90,6 +95,8 @@ export class SystelabVirtualKeyboardOverlayService {
     }
 
     public destroy(): void {
+        const closedOrigin: HTMLInputElement | undefined = this.overlayRef ? this.inputOrigin : undefined;
+
         this.removeListeners();
 
         if (this.overlayRef) {
@@ -97,6 +104,10 @@ export class SystelabVirtualKeyboardOverlayService {
         }
         this.overlayRef = null;
         this.open = false;
+
+        if (closedOrigin) {
+            this.closedSubject.next(closedOrigin);
+        }
     }
 
     private addListeners(): void {

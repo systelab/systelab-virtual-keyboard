@@ -23,7 +23,7 @@ import {
     Output,
     Renderer2
 } from '@angular/core';
-
+import { filter, Subscription } from 'rxjs';
 
 import { SystelabVirtualKeyboardComponent } from './systelab-virtual-keyboard.component';
 import { SystelabVirtualKeyboardOverlayService } from './systelab-virtual-keyboard-overlay.service';
@@ -125,6 +125,10 @@ export class SystelabVirtualKeyboardDirective implements OnInit, AfterViewInit, 
 
     @Output() vkOnKeyPress = new EventEmitter<string>();
 
+    @Output() vkOnClose = new EventEmitter<void>();
+
+    private closedSubscription?: Subscription;
+
     constructor(
         private readonly elementRef: ElementRef<HTMLInputElement>,
         private readonly overlayService: SystelabVirtualKeyboardOverlayService,
@@ -136,6 +140,10 @@ export class SystelabVirtualKeyboardDirective implements OnInit, AfterViewInit, 
     }
 
     ngOnInit() {
+        this.closedSubscription = this.overlayService.closed$
+            .pipe(filter((origin) => origin === this.elementRef.nativeElement))
+            .subscribe(() => this.vkOnClose.emit());
+
         if (this.config?.showIcon) {
             this.attachKeyboardIcon();
         }
@@ -149,6 +157,7 @@ export class SystelabVirtualKeyboardDirective implements OnInit, AfterViewInit, 
     }
 
     ngOnDestroy(): void {
+        this.closedSubscription?.unsubscribe();
         if (this.vkEnabled && this.config?.showIcon) {
             const keyboardIcon = this.elementRef.nativeElement.parentElement.querySelector('i');
             keyboardIcon.removeEventListener('click', this.togglePanel.bind(this));
