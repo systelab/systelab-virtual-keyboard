@@ -23,8 +23,6 @@ import {
     Output,
     Renderer2
 } from '@angular/core';
-
-
 import { SystelabVirtualKeyboardComponent } from './systelab-virtual-keyboard.component';
 import { SystelabVirtualKeyboardOverlayService } from './systelab-virtual-keyboard-overlay.service';
 import { SystelabVirtualKeyboardConstants } from './systelab-virtual-keyboard.constants';
@@ -125,6 +123,10 @@ export class SystelabVirtualKeyboardDirective implements OnInit, AfterViewInit, 
 
     @Output() vkOnKeyPress = new EventEmitter<string>();
 
+    @Output() vkOnClose = new EventEmitter<void>();
+
+    @Output() vkOnOpen = new EventEmitter<void>();
+
     constructor(
         private readonly elementRef: ElementRef<HTMLInputElement>,
         private readonly overlayService: SystelabVirtualKeyboardOverlayService,
@@ -195,6 +197,8 @@ export class SystelabVirtualKeyboardDirective implements OnInit, AfterViewInit, 
         this.panelRef.instance.closePanel.subscribe(() => this.closePanel());
 
         this.panelRef.instance.keyPressed.subscribe((key: string) => this.vkOnKeyPress.emit(key));
+        this.panelRef.onDestroy(() => this.vkOnClose.emit());
+        this.vkOnOpen.emit();
     }
 
     private getLayout(activeInputElement: HTMLInputElement | HTMLTextAreaElement): SystelabVirtualKeyboard.Layouts {

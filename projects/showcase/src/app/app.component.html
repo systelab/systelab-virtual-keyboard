@@ -39,6 +39,12 @@
         <input class="input" type="text" placeholder="Fixed bottom positioning" vkEnabled vkFixedBottom>
     </div>
 
+    <div id="open-close-events-field" class="input-container">
+        <input class="input" type="text" placeholder="Open and close events" vkEnabled
+               (vkOnOpen)="openCount = openCount + 1" (vkOnClose)="closeCount = closeCount + 1">
+        <span id="open-close-events-status">opened: {{ openCount }}, closed: {{ closeCount }}</span>
+    </div>
+
     <div id="manual-alpha-numeric-uppercase-layout-field" class="input-container">
         <input class="input" type="text" placeholder="Manually configured alpha numeric uppercase layout" vkEnabled
                [vkConfig]="vkConfigAlphaNumericUppercaseLayout">

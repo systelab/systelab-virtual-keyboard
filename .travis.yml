@@ -14,6 +14,8 @@ addons:
 
 before_install:
   - export CHROME_BIN=/usr/bin/google-chrome
+  - export DETECT_CHROMEDRIVER_VERSION=true
+  - google-chrome --version
   - export DISPLAY=:99.0
   - npm i -g npm@8.19.4
   - npm --version

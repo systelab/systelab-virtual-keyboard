@@ -7,6 +7,20 @@
 
 Library that integrates a virtual keyboard to allow entering input data through a touch screen. You can take a look to this component in our showcase at https://systelab.github.io/virtual-keyboard.
 
+## Events
+
+The virtual keyboard directive (`input[vkEnabled], textarea[vkEnabled]`) provides the following outputs:
+
+| Output | Type | Description |
+|---|---|---|
+| `vkOnKeyPress` | `string` | Emitted when a key of the keyboard is pressed. |
+| `vkOnOpen` | `void` | Emitted when the keyboard is opened. |
+| `vkOnClose` | `void` | Emitted when the keyboard is closed, whatever the reason (enter, background click or programmatic close). |
+
+```html
+<input vkEnabled (vkOnOpen)="onOpen()" (vkOnClose)="onClose()">
+```
+
 ## Working with the repo
 
 In order to clone the repository and work with the library use the following commands:
